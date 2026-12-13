@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(404, {"success": False, "message": "Endpoint not found."})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length < 1 or length > 65536:
+            if length < 1 or length > 262144:
                 raise ValueError()
             payload = json.loads(self.rfile.read(length))
         except (ValueError, UnicodeError):
