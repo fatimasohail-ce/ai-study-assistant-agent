@@ -2,6 +2,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from study_assistant import ask_gemini
+from agent_tools import build_prompt
 
 
 def process_question(payload, answer=ask_gemini):
@@ -10,6 +11,11 @@ def process_question(payload, answer=ask_gemini):
     question = payload["question"].strip()
     if len(question) > 8000:
         return 400, {"success": False, "message": "Question is too long."}
+    try:
+        if any(k in payload for k in ("mode", "history", "minutes")):
+            question = build_prompt(question, payload.get("mode", "explain"), payload.get("history", []), payload.get("minutes", 30))
+    except ValueError as exc:
+        return 400, {"success": False, "message": str(exc)}
     try:
         success, message = answer(question)
     except Exception:
@@ -44,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(404, {"success": False, "message": "Endpoint not found."})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length < 1 or length > 65536:
+            if length < 1 or length > 262144:
                 raise ValueError()
             payload = json.loads(self.rfile.read(length))
         except (ValueError, UnicodeError):

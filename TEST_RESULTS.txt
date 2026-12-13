@@ -1,21 +1,28 @@
+test_followup_context (test_agent_tools.AgentTests.test_followup_context) ... ok
+test_guardrails (test_agent_tools.AgentTests.test_guardrails) ... ok
+test_guide_calls_tool (test_agent_tools.AgentTests.test_guide_calls_tool) ... ok
+test_invalid_history (test_agent_tools.AgentTests.test_invalid_history) ... ok
+test_invalid_plan (test_agent_tools.AgentTests.test_invalid_plan) ... ok
+test_plan (test_agent_tools.AgentTests.test_plan) ... ok
+test_prompt_reaches_adapter (test_agent_tools.AgentTests.test_prompt_reaches_adapter) ... ok
 test_exception (test_backend.BackendTests.test_exception) ... ok
 test_failure (test_backend.BackendTests.test_failure) ... ok
 test_invalid_question (test_backend.BackendTests.test_invalid_question) ... ok
 test_length (test_backend.BackendTests.test_length) ... ok
 test_success (test_backend.BackendTests.test_success) ... ok
-test_ai_unavailable (test_http_integration.HttpIntegrationTests.test_ai_unavailable) ... 127.0.0.1 - - [13/Dec/2026 20:52:37] "POST /ask HTTP/1.1" 503 -
+test_ai_unavailable (test_http_integration.HttpIntegrationTests.test_ai_unavailable) ... 127.0.0.1 - - [13/Dec/2026 22:10:26] "POST /ask HTTP/1.1" 503 -
 ok
-test_blank_input (test_http_integration.HttpIntegrationTests.test_blank_input) ... 127.0.0.1 - - [13/Dec/2026 20:52:37] "POST /ask HTTP/1.1" 400 -
+test_blank_input (test_http_integration.HttpIntegrationTests.test_blank_input) ... 127.0.0.1 - - [13/Dec/2026 22:10:26] "POST /ask HTTP/1.1" 400 -
 ok
-test_cors_preflight (test_http_integration.HttpIntegrationTests.test_cors_preflight) ... 127.0.0.1 - - [13/Dec/2026 20:52:37] "OPTIONS /ask HTTP/1.1" 204 -
+test_cors_preflight (test_http_integration.HttpIntegrationTests.test_cors_preflight) ... 127.0.0.1 - - [13/Dec/2026 22:10:26] "OPTIONS /ask HTTP/1.1" 204 -
 ok
-test_health (test_http_integration.HttpIntegrationTests.test_health) ... 127.0.0.1 - - [13/Dec/2026 20:52:37] "GET /health HTTP/1.1" 200 -
+test_health (test_http_integration.HttpIntegrationTests.test_health) ... 127.0.0.1 - - [13/Dec/2026 22:10:26] "GET /health HTTP/1.1" 200 -
 ok
-test_invalid_json (test_http_integration.HttpIntegrationTests.test_invalid_json) ... 127.0.0.1 - - [13/Dec/2026 20:52:37] "POST /ask HTTP/1.1" 400 -
+test_invalid_json (test_http_integration.HttpIntegrationTests.test_invalid_json) ... 127.0.0.1 - - [13/Dec/2026 22:10:26] "POST /ask HTTP/1.1" 400 -
 ok
-test_success_over_http (test_http_integration.HttpIntegrationTests.test_success_over_http) ... 127.0.0.1 - - [13/Dec/2026 20:52:37] "POST /ask HTTP/1.1" 200 -
+test_success_over_http (test_http_integration.HttpIntegrationTests.test_success_over_http) ... 127.0.0.1 - - [13/Dec/2026 22:10:26] "POST /ask HTTP/1.1" 200 -
 ok
-test_unknown_endpoint (test_http_integration.HttpIntegrationTests.test_unknown_endpoint) ... 127.0.0.1 - - [13/Dec/2026 20:52:37] "GET /missing HTTP/1.1" 404 -
+test_unknown_endpoint (test_http_integration.HttpIntegrationTests.test_unknown_endpoint) ... 127.0.0.1 - - [13/Dec/2026 22:10:26] "GET /missing HTTP/1.1" 404 -
 ok
 test_adapter_missing_key (test_study_assistant.StudyAssistantTests.test_adapter_missing_key) ... ok
 test_adapter_missing_model (test_study_assistant.StudyAssistantTests.test_adapter_missing_model) ... ok
@@ -26,6 +33,6 @@ test_missing_key (test_study_assistant.StudyAssistantTests.test_missing_key) ...
 test_success (test_study_assistant.StudyAssistantTests.test_success) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.515s
+Ran 26 tests in 0.511s
 
 OK
