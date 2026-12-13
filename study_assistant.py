@@ -32,7 +32,7 @@ def ask_gemini(question: str, model: str | None = None) -> tuple[bool, str]:
             raise ValueError('Missing model configuration')
         from google import genai
         from google.genai import types
-        with genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=30000)) as client:
+        with genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=120000)) as client:
             return client.models.generate_content(model=model, contents=prompt).text
 
     if isinstance(question, str) and question.strip() and api_key and api_key.strip() and not model:

@@ -81,7 +81,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
       final response = await http.post(Uri.parse('$baseUrl/ask'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'question': question, 'mode': mode, 'history': history.reversed.take(6).toList().reversed.map((turn) => turn.map((k,v) => MapEntry(k, v.length > 4000 ? v.substring(0,4000) : v))).toList(), 'minutes': 30}),
-      ).timeout(const Duration(seconds: 45));
+      ).timeout(const Duration(seconds: 150));
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       ok = response.statusCode == 200 && data['success'] == true;
       message = data['message'] is String
