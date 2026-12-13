@@ -1,0 +1,30 @@
+name: StudyGenie demo download
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/demo-download.yml'
+      - 'flutter_app/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flutter_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter create --platforms=web .
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build web --dart-define=API_URL=http://localhost:8000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StudyGenie-Web
+          path: flutter_app/build/web/
+          if-no-files-found: error
